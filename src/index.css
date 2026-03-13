@@ -1,0 +1,80 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #fdf6f0;
+  min-height: 100vh;
+  -webkit-text-size-adjust: 100%;
+}
+
+input, select, textarea, button { font-family: inherit; }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #f5d5d0; border-radius: 3px; }
+
+/* ── Responsive breakpoints ───────────────────────────────────── */
+/* xs: < 480px  (маленький телефон)                               */
+/* sm: < 640px  (телефон)                                         */
+/* md: < 900px  (планшет)                                         */
+/* lg: < 1100px (ноутбук)                                         */
+/* xl: >= 1100px (большой экран)                                  */
+
+/* ── Product grid ─────────────────────────────────────────────── */
+.products-grid { display: grid; gap: 14px; }
+
+@media (max-width: 479px)  { .products-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; } }
+@media (min-width: 480px) and (max-width: 639px) { .products-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 640px) and (max-width: 899px) { .products-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 900px) and (max-width: 1099px){ .products-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1100px) { .products-grid { grid-template-columns: repeat(4, 1fr); } }
+
+/* ── Card image height ────────────────────────────────────────── */
+.card-img { width: 100%; object-fit: cover; display: block; height: 160px; }
+@media (max-width: 479px)  { .card-img { height: 110px; } }
+@media (min-width: 480px) and (max-width: 639px) { .card-img { height: 130px; } }
+
+/* ── Card text ────────────────────────────────────────────────── */
+.card-desc { font-size: 0.7rem; color: #94a3b8; margin-bottom: 8px; line-height: 1.4; }
+@media (max-width: 639px) { .card-desc { display: none; } }
+
+.card-title { font-size: 0.83rem; font-weight: 800; margin-bottom: 4px; color: #0f172a; line-height: 1.3; }
+@media (max-width: 479px) { .card-title { font-size: 0.72rem; } }
+
+.card-price { font-weight: 900; color: #ef4444; font-size: 0.95rem; }
+@media (max-width: 479px) { .card-price { font-size: 0.8rem; } }
+
+.card-btn { width: 100%; padding: 8px; border: none; border-radius: 8px; font-weight: 700; font-size: 0.78rem; cursor: pointer; }
+@media (max-width: 479px) { .card-btn { font-size: 0.68rem; padding: 7px 4px; } }
+
+/* ── Layout ───────────────────────────────────────────────────── */
+.products-layout { display: flex; gap: 18px; align-items: flex-start; }
+@media (max-width: 639px) { .products-layout { flex-direction: column; } }
+
+.products-sidebar { width: 192px; flex-shrink: 0; }
+@media (max-width: 639px) { .products-sidebar { width: 100%; display: none; } }
+.products-sidebar.open { display: block !important; }
+
+.detail-layout { display: flex; gap: 32px; }
+@media (max-width: 639px) { .detail-layout { flex-direction: column; } }
+
+.hero-layout { display: flex; align-items: center; gap: 48px; flex-wrap: wrap; }
+@media (max-width: 639px) { .hero-layout { flex-direction: column; gap: 20px; } }
+
+/* ── Filter toggle ────────────────────────────────────────────── */
+.filter-toggle { display: none; }
+@media (max-width: 639px) { .filter-toggle { display: flex !important; } }
+
+/* ── Page container ───────────────────────────────────────────── */
+.page-wrap { max-width: 1200px; margin: 0 auto; padding: 20px 16px; }
+@media (max-width: 479px) { .page-wrap { padding: 12px 10px; } }
+
+/* ── Animations ───────────────────────────────────────────────── */
+@keyframes fadeIn   { from { opacity: 0 } to { opacity: 1 } }
+@keyframes slideUp  { from { opacity: 0; transform: translateY(20px) } to { opacity: 1; transform: translateY(0) } }
+@keyframes spin     { to { transform: rotate(360deg) } }
+@keyframes bounce   { 0%,80%,100%{transform:translateY(0)} 40%{transform:translateY(-7px)} }
+@keyframes chatIn   { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+@keyframes mobIn    { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:translateY(0)} }
+
+.spinner { width:13px;height:13px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;display:inline-block;animation:spin 0.7s linear infinite; }
